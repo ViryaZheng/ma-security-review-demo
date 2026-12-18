@@ -1,0 +1,6 @@
+INVOICE #INV-1002
+Order ID: 1002
+Customer: Bob Li
+Item: USB-C Hub
+Total: CNY 199.00
+Status: PAID

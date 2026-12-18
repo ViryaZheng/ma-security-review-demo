@@ -1,0 +1,6 @@
+INVOICE #INV-1001
+Order ID: 1001
+Customer: Alice Zhang
+Item: Mechanical Keyboard Pro
+Total: CNY 899.00
+Status: PAID
