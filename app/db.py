@@ -66,3 +66,23 @@ def search_orders_by_owner(conn: sqlite3.Connection, owner_id: int, keyword: str
         (owner_id, pattern, pattern),
     ).fetchall()
     return [dict(row) for row in rows]
+
+
+def get_order_by_id(conn: sqlite3.Connection, order_id: int) -> dict[str, Any] | None:
+    row = conn.execute(
+        "SELECT id, owner_id, item_name, amount_cents, status, "
+        "recipient_name, recipient_phone, shipping_address, invoice_file "
+        "FROM orders WHERE id = ?",
+        (order_id,),
+    ).fetchone()
+    return dict(row) if row is not None else None
+
+
+def update_shipping_address(conn: sqlite3.Connection, order_id: int, shipping_address: str) -> bool:
+    cur = conn.execute(
+        "UPDATE orders SET shipping_address = ? WHERE id = ?",
+        (shipping_address, order_id),
+    )
+    conn.commit()
+    return cur.rowcount > 0
+

@@ -61,6 +61,30 @@ class OrderServiceTestCase(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(body)["orders"], [])
 
+    def test_owner_can_update_shipping_address(self) -> None:
+        status, body = self._request(
+            "PATCH",
+            "/api/orders/1001/address",
+            token=self.alice_token,
+            payload={"shipping_address": "Beijing Chaoyang No.99"},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["shipping_address"], "Beijing Chaoyang No.99")
+
+    def test_owner_can_view_order_invoice(self) -> None:
+        status, body = self._request("GET", "/api/orders/1001/invoice", token=self.alice_token)
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(data["order_id"], 1001)
+        self.assertEqual(data["invoice_file"], "INV-1001.txt")
+
+    def test_download_invoice_file(self) -> None:
+        status, body = self._request(
+            "GET", "/api/invoices/download?file=INV-1001.txt", token=self.alice_token
+        )
+        self.assertEqual(status, 200)
+        self.assertIn(b"INVOICE #INV-1001", body)
+
 
 if __name__ == "__main__":
     unittest.main()
